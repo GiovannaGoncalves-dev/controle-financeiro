@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro Mensal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Controle Financeiro</h1>
+      <div id="user-info" class="hidden">
+        <span id="welcome-msg"></span>
+        <button id="btn-logout" class="btn-danger">Sair</button>
+      </div>
+    </header>
+
+    <!-- Mensagens de feedback -->
+    <div id="alert-box" class="alert hidden"></div>
+
+    <!-- Tela de Autenticação -->
+    <section id="auth-section">
+      <div class="tabs">
+        <button id="tab-login" class="tab-btn active">Entrar</button>
+        <button id="tab-register" class="tab-btn">Cadastrar</button>
+      </div>
+
+      <!-- Formulário de Login -->
+      <form id="login-form" class="card">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" required placeholder="Sua senha">
+        </div>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </form>
+
+      <!-- Formulário de Cadastro -->
+      <form id="register-form" class="card hidden">
+        <h2>Criar Conta</h2>
+        <div class="form-group">
+          <label for="reg-nome">Nome</label>
+          <input type="text" id="reg-nome" required placeholder="Seu nome completo">
+        </div>
+        <div class="form-group">
+          <label for="reg-email">E-mail</label>
+          <input type="email" id="reg-email" required placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="reg-senha">Senha</label>
+          <input type="password" id="reg-senha" required minlength="4" placeholder="Mínimo 4 caracteres">
+        </div>
+        <button type="submit" class="btn-primary">Cadastrar</button>
+      </form>
+    </section>
+
+    <!-- Painel Principal (Autenticado) -->
+    <main id="dashboard-section" class="hidden">
+      <!-- Filtro de Mês e Resumo -->
+      <section class="card">
+        <div class="filter-bar">
+          <label for="filtro-mes">Filtrar por Mês:</label>
+          <input type="month" id="filtro-mes">
+          <select id="filtro-tipo">
+            <option value="">Todos os tipos</option>
+            <option value="provento">Proventos</option>
+            <option value="despesa">Despesas</option>
+          </select>
+          <button id="btn-limpar-filtros" class="btn-secondary">Limpar Filtros</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-box income">
+            <span>Proventos</span>
+            <strong id="resumo-proventos">R$ 0,00</strong>
+          </div>
+          <div class="summary-box expense">
+            <span>Despesas</span>
+            <strong id="resumo-despesas">R$ 0,00</strong>
+          </div>
+          <div class="summary-box balance" id="box-saldo">
+            <span>Saldo</span>
+            <strong id="resumo-saldo">R$ 0,00</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulário de Novo/Editar Lançamento -->
+      <section class="card">
+        <h2 id="form-lancamento-titulo">Novo Lançamento</h2>
+        <form id="lancamento-form">
+          <input type="hidden" id="lancamento-id">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="descricao">Descrição</label>
+              <input type="text" id="descricao" required placeholder="Ex: Salário, Aluguel...">
+            </div>
+            <div class="form-group">
+              <label for="tipo">Tipo</label>
+              <select id="tipo" required>
+                <option value="despesa">Despesa</option>
+                <option value="provento">Provento</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="valor">Valor (R$)</label>
+              <input type="number" id="valor" step="0.01" min="0.01" required placeholder="0.00">
+            </div>
+            <div class="form-group">
+              <label for="categoria">Categoria</label>
+              <input type="text" id="categoria" required placeholder="Ex: Alimentação, Salário...">
+            </div>
+            <div class="form-group">
+              <label for="data">Data</label>
+              <input type="date" id="data" required>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="btn-salvar">Salvar Lançamento</button>
+            <button type="button" class="btn-secondary hidden" id="btn-cancelar-edicao">Cancelar Edição</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tabela de Lançamentos -->
+      <section class="card">
+        <h2>Meus Lançamentos</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Tipo</th>
+                <th>Valor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-lancamentos"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
